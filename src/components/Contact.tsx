@@ -1,0 +1,165 @@
+"use client";
+
+import { useState } from "react";
+
+export default function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: ""
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Form submission logic here
+    console.log("Form submitted:", formData);
+    alert("Thank you for your message! I'll get back to you soon.");
+    setFormData({ name: "", email: "", message: "" });
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const contactInfo = [
+    {
+      id: "email",
+      label: "Email",
+      value: "hello@angusgaukroger.com",
+      link: "mailto:hello@angusgaukroger.com"
+    },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      value: "linkedin.com/in/yourprofile",
+      link: "https://linkedin.com/in/yourprofile"
+    },
+    {
+      id: "github",
+      label: "GitHub",
+      value: "github.com/yourusername",
+      link: "https://github.com/yourusername"
+    }
+  ];
+
+  return (
+    <section id="contact" className="min-h-screen w-full flex items-center justify-center bg-background py-16">
+      <div className="px-8 sm:px-12 lg:px-28 max-w-6xl w-full">
+        <h2 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight text-start mb-16">
+          Get In Touch
+        </h2>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Contact Form */}
+          <div className="bg-background rounded-lg p-8 shadow-sm">
+            <h3 className="text-2xl font-heading font-semibold mb-6 text-neon-blue">
+              Send a Message
+            </h3>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label htmlFor="name" className="block text-sm font-heading font-medium mb-2 text-foreground">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-lg border border-foreground/20 bg-background focus:outline-none focus:border-neon-blue transition-colors font-body"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="email" className="block text-sm font-heading font-medium mb-2 text-foreground">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 rounded-lg border border-foreground/20 bg-background focus:outline-none focus:border-neon-blue transition-colors font-body"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="message" className="block text-sm font-heading font-medium mb-2 text-foreground">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  rows={6}
+                  className="w-full px-4 py-3 rounded-lg border border-foreground/20 bg-background focus:outline-none focus:border-neon-blue transition-colors font-body resize-none"
+                />
+              </div>
+              
+              <button
+                type="submit"
+                className="w-full bg-neon-blue text-white py-3 px-6 rounded-full font-heading font-semibold hover:opacity-90 transition-opacity"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          {/* Contact Information */}
+          <div className="flex flex-col justify-center space-y-8">
+            <div>
+              <h3 className="text-2xl font-heading font-semibold mb-4 text-neon-blue">
+                Contact Information
+              </h3>
+              <p className="text-lg font-body leading-relaxed text-foreground/80 mb-8">
+                Feel free to reach out through the form or connect with me directly via email or social media. 
+                I'm always open to discussing new projects and opportunities.
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              {contactInfo.map((info) => (
+                <a
+                  key={info.id}
+                  href={info.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block bg-background rounded-lg p-4 hover:shadow-md transition-shadow duration-300 group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm font-heading font-medium text-foreground/60 mb-1">
+                        {info.label}
+                      </p>
+                      <p className="text-base font-body text-foreground group-hover:text-neon-blue transition-colors">
+                        {info.value}
+                      </p>
+                    </div>
+                    <svg 
+                      className="w-5 h-5 text-neon-blue opacity-0 group-hover:opacity-100 transition-opacity" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+

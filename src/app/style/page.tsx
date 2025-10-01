@@ -3,7 +3,7 @@ export default function StylePage() {
     <div className="min-h-screen p-8 sm:p-12 lg:p-20">
       <main className="max-w-4xl mx-auto space-y-12">
         {/* Hero Section */}
-        <section className="text-center space-y-4">
+        <section className="text-start space-y-4">
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
             Style Guide
           </h1>
@@ -16,19 +16,19 @@ export default function StylePage() {
         <section className="space-y-6">
           <h2 className="text-3xl sm:text-4xl font-bold">Color Palette</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-            <div className="bg-background rounded-lg p-6 text-center">
+            <div className="bg-background rounded-lg p-6 text-start">
               <div className="font-heading font-semibold mb-2">Background</div>
               <div className="text-sm opacity-70">Alabaster</div>
             </div>
-            <div className="bg-card rounded-lg p-6 text-center">
+            <div className="bg-card rounded-lg p-6 text-start">
               <div className="font-heading font-semibold mb-2">Card</div>
               <div className="text-sm opacity-70">Bone</div>
             </div>
-            <div className="bg-highlight-1 text-foreground rounded-lg p-6 text-center">
+            <div className="bg-highlight-1 text-foreground rounded-lg p-6 text-start">
               <div className="font-heading font-semibold mb-2">Highlight 1</div>
               <div className="text-sm opacity-70">Mauve</div>
             </div>
-            <div className="bg-highlight-2 text-white rounded-lg p-6 text-center col-span-2 sm:col-span-1">
+            <div className="bg-highlight-2 text-white rounded-lg p-6 text-start col-span-2 sm:col-span-1">
               <div className="font-heading font-semibold mb-2">Highlight 2</div>
               <div className="text-sm opacity-90">Neon Blue</div>
             </div>
