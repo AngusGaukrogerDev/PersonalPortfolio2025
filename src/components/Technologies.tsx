@@ -4,33 +4,35 @@ export default function Technologies() {
       id: "frontend",
       category: "Frontend Development",
       technologies: [
-        { name: "React", level: "Expert" },
-        { name: "Next.js", level: "Expert" },
-        { name: "TypeScript", level: "Advanced" },
-        { name: "Tailwind CSS", level: "Expert" },
-        { name: "Vue.js", level: "Intermediate" }
+        { name: "React", level: "Advanced" },
+        { name: "Next.js", level: "Advanced" },
+        { name: "Tailwind CSS", level: "Advanced" },
+        { name: "Blazor", level: "Advanced" },
+        { name: "Vue.js", level: "Intermediate" },
+        { name: "Nuxt.js", level: "Intermediate" },
       ]
     },
     {
       id: "backend",
       category: "Backend Development",
       technologies: [
+        { name: ".NET (C#)", level: "Advanced" },
         { name: "Node.js", level: "Advanced" },
-        { name: "Python", level: "Advanced" },
-        { name: "PostgreSQL", level: "Advanced" },
-        { name: "MongoDB", level: "Intermediate" },
-        { name: "REST APIs", level: "Expert" }
+        { name: "PostgreSQL", level: "Intermediate" },
+        { name: "SQL Server", level: "Intermediate" },
+        { name: "Elasticsearch", level: "Intermediate" },
       ]
     },
     {
       id: "tools",
-      category: "Tools & DevOps",
+      category: "Other Tools & DevOps",
       technologies: [
-        { name: "Git", level: "Expert" },
-        { name: "Docker", level: "Advanced" },
-        { name: "AWS", level: "Intermediate" },
+        { name: "Azure", level: "Advanced" },
         { name: "CI/CD", level: "Advanced" },
-        { name: "Linux", level: "Advanced" }
+        { name: "Messaging", level: "Intermediate" },
+        { name: "XUnit", level: "Intermediate" },
+        { name: "Vitest", level: "Intermediate" },
+        { name: "Storybook", level: "Intermediate" },
       ]
     }
   ];
