@@ -42,7 +42,7 @@ export default function Business() {
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6">
             Services
           </h2>
-          <p className="text-xl font-body text-foreground/80 max-w-3xl mx-auto">
+          <p className="text-xl font-body text-foreground/80 max-w-3xl ">
             Offering professional software development services to help bring your ideas to life. 
             Let's build something amazing together.
           </p>

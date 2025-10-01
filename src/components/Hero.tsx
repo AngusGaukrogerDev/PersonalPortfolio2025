@@ -22,7 +22,7 @@ export default function Hero() {
 
             <div className="flex flex-row items-center gap-4 w-full">
                 <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-heading font-bold tracking-tight w-full md:w-2/3">
-                    Hey, I'm Angus.
+                    Hey,<br className="md:hidden" /> I'm Angus.
                 </h1>
                 <div className="hidden md:flex w-1/3 justify-start items-center">
                   <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" className="max-w-full h-auto">
