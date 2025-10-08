@@ -62,7 +62,7 @@ export default function Technologies() {
               key={category.id}
               className="bg-background rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
             >
-              <h3 className="text-2xl font-heading font-semibold mb-6 text-neon-blue">
+              <h3 className="text-2xl font-heading font-semibold mb-6 text-foreground">
                 {category.category}
               </h3>
               <div className="space-y-3">

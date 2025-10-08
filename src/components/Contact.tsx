@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SocialIcons from "./SocialIcons";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -30,18 +31,6 @@ export default function Contact() {
       label: "Email",
       value: "hello@angusgaukroger.com",
       link: "mailto:hello@angusgaukroger.com"
-    },
-    {
-      id: "linkedin",
-      label: "LinkedIn",
-      value: "linkedin.com/in/yourprofile",
-      link: "https://linkedin.com/in/yourprofile"
-    },
-    {
-      id: "github",
-      label: "GitHub",
-      value: "github.com/yourusername",
-      link: "https://github.com/yourusername"
     }
   ];
 
@@ -155,6 +144,14 @@ export default function Contact() {
                   </div>
                 </a>
               ))}
+            </div>
+            
+            {/* Social Media Icons */}
+            <div className="mt-8">
+              <h4 className="text-lg font-heading font-semibold mb-4 text-foreground">
+                Connect with me
+              </h4>
+              <SocialIcons />
             </div>
           </div>
         </div>

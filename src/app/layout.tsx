@@ -15,10 +15,10 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Angus Gaukroger - Software Engineer & Full-Stack Developer",
-  description: "Experienced Software Engineer specializing in .NET, React, and full-stack development. Currently at True Group, founder of Pitahaya Labs. Expert in C#, Blazor, Next.js, Vue.js, and cloud technologies. Available for remote software development projects.",
+  title: "Angus Gaukroger - Software Developer",
+  description: "Experienced Software Developer specializing in .NET, React, and full-stack development. Currently at True Group, founder of Pitahaya Labs. Expert in C#, Blazor, Next.js, Vue.js, and cloud technologies. Available for software development projects.",
   keywords: [
-    "Software Engineer",
+    "Software Developer",
     "Full-Stack Developer", 
     ".NET Developer",
     "C# Developer",
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Angus Gaukroger" }],
   creator: "Angus Gaukroger",
   openGraph: {
-    title: "Angus Gaukroger - Software Engineer & Full-Stack Developer",
-    description: "Experienced Software Engineer specializing in .NET, React, and full-stack development. Currently at True Group, founder of Pitahaya Labs.",
+    title: "Angus Gaukroger - Software Developer",
+    description: "Experienced Software Developer specializing in .NET, React, and full-stack development. Currently at True Group, founder of Pitahaya Labs.",
     url: "https://angusgaukroger.com",
     siteName: "Angus Gaukroger Portfolio",
     locale: "en_US",
@@ -47,8 +47,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Angus Gaukroger - Software Engineer & Full-Stack Developer",
-    description: "Experienced Software Engineer specializing in .NET, React, and full-stack development.",
+    title: "Angus Gaukroger - Software Developer",
+    description: "Experienced Software Developer specializing in .NET, React, and full-stack development.",
   },
   robots: {
     index: true,

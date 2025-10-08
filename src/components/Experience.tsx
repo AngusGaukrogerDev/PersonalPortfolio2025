@@ -54,18 +54,18 @@ export default function Experience() {
               key={exp.id}
               className="bg-card rounded-lg p-8 shadow-sm hover:shadow-md transition-shadow duration-300"
             >
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-heading font-semibold text-foreground">
                     {exp.title}
                   </h3>
-                  <p className="text-xl font-heading text-neon-blue mt-1">
+                  <p className="text-xl font-heading mt-4">
                     {exp.company === "True Group" ? (
                       <a 
                         href="https://true.tech" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="hover:underline"
+                        className="inline-block px-3 py-1 bg-mauve/80 font-heading font-semibold text-foreground rounded-full  transition-colors"
                       >
                         {exp.company}
                       </a>
@@ -74,7 +74,7 @@ export default function Experience() {
                         href="https://pitahayalabs.com" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="hover:underline"
+                        className="inline-block px-3 py-1 bg-mauve/80 font-heading font-semibold text-foreground rounded-full  transition-colors"
                       >
                         {exp.company}
                       </a>
@@ -83,7 +83,7 @@ export default function Experience() {
                         href="https://oasisgroup.com" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="hover:underline"
+                        className="inline-block px-3 py-1 bg-mauve/80 font-heading font-semibold text-foreground rounded-full  transition-colors"
                       >
                         {exp.company}
                       </a>
@@ -92,12 +92,14 @@ export default function Experience() {
                         href="https://looptechnology.com" 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="hover:underline"
+                        className="inline-block px-3 py-1 bg-mauve/80 font-heading font-semibold text-foreground rounded-full  transition-colors"
                       >
                         {exp.company}
                       </a>
                     ) : (
-                      exp.company
+                      <span className="inline-block px-3 py-1 bg-mauve/80 font-heading font-semibold text-foreground rounded-full">
+                        {exp.company}
+                      </span>
                     )}
                   </p>
                 </div>

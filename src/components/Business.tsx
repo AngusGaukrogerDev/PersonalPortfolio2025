@@ -54,7 +54,7 @@ export default function Business() {
               key={service.id}
               className="bg-card rounded-lg p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >
-              <h3 className="text-2xl sm:text-3xl font-heading font-semibold mb-4 text-neon-blue">
+              <h3 className="text-2xl sm:text-3xl font-heading font-semibold mb-4 text-foreground">
                 {service.title}
               </h3>
               <p className="text-base font-body leading-relaxed mb-6 text-foreground/90">
