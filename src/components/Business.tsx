@@ -53,16 +53,16 @@ export default function Business() {
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-neon-purple/20 rounded-full blur-3xl animate-pulse delay-700" />
       </div>
 
-      <div className="px-8 sm:px-12 lg:px-28 max-w-7xl w-full relative z-10">
+      <div className="px-6 sm:px-12 lg:px-28 max-w-7xl w-full relative z-10">
         {/* Header with Logo Space */}
-        <div className="text-start mb-16">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="flex-1 flex flex-col gap-6">
+        <div className="text-start mb-12 lg:mb-16">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-8">
+            <div className="flex-1 flex flex-col gap-4 lg:gap-6">
               <div>
-                <h2 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 text-foreground">
+                <h2 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-bold tracking-tight mb-4 lg:mb-6 text-foreground">
                   Pitahaya Labs
                 </h2>
-                <p className="text-xl font-body text-foreground/80 max-w-3xl">
+                <p className="text-base sm:text-lg lg:text-xl font-body text-foreground/80 max-w-3xl">
                   My business Pitahaya Labs provides software development services for businesses with great ideas. Find out here, or visit our main site.
                 </p>
               </div>
@@ -86,8 +86,8 @@ export default function Business() {
               </a>
             </div>
 
-            {/* Logo */}
-            <div className="flex-shrink-0 w-24 h-24 lg:w-32 lg:h-32 flex items-center justify-center">
+            {/* Logo - Hidden on mobile */}
+            <div className="hidden lg:flex flex-shrink-0 w-32 h-32 items-center justify-center">
               <Image
                 src="/pitahaya-labs-logo.svg"
                 alt="Pitahaya Labs Icon"
@@ -99,8 +99,61 @@ export default function Business() {
           </div>
         </div>
         
-        {/* Interactive Services Display */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        {/* Mobile: Compact Accordion */}
+        <div className="lg:hidden space-y-3">
+          {services.map((service, index) => (
+            <div key={service.id} className="bg-card rounded-lg border border-foreground/10">
+              <button
+                type="button"
+                onClick={() => setActiveService(activeService === index ? -1 : index)}
+                className="w-full text-left p-4 flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl font-heading font-bold text-neon-blue">
+                    {service.number}
+                  </span>
+                  <h3 className="text-lg font-heading font-semibold text-foreground">
+                    {service.title}
+                  </h3>
+                </div>
+                <svg 
+                  className={`w-5 h-5 flex-shrink-0 transition-transform text-foreground/60 ${
+                    activeService === index ? 'rotate-180' : ''
+                  }`}
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              
+              {activeService === index && (
+                <div className="px-4 pb-4 space-y-3 border-t border-foreground/10 pt-4">
+                  <p className="text-sm font-body text-foreground/80">
+                    {service.description}
+                  </p>
+                  <div className="space-y-2">
+                    {service.features.map((feature) => (
+                      <div key={`${service.id}-${feature}`} className="flex items-center gap-2 text-sm">
+                        <div className="w-4 h-4 rounded-full bg-neon-blue flex items-center justify-center flex-shrink-0">
+                          <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                          </svg>
+                        </div>
+                        <span className="text-foreground/90 font-body">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop: Interactive Services Display */}
+        <div className="hidden lg:grid lg:grid-cols-2 gap-12 items-start">
           {/* Service Tabs */}
           <div className="space-y-4">
             {services.map((service, index) => (
@@ -149,13 +202,13 @@ export default function Business() {
             <div className="bg-card rounded-2xl p-8 shadow-2xl border border-foreground/10 backdrop-blur-sm">
               <div className="mb-6">
                 <span className="inline-block px-4 py-2 bg-neon-blue/10 text-neon-blue rounded-full text-sm font-heading font-semibold mb-4">
-                  {services[activeService].number}
+                  {services[Math.max(0, activeService)].number}
                 </span>
                 <h3 className="text-3xl sm:text-4xl font-heading font-bold mb-4 text-foreground">
-                  {services[activeService].title}
+                  {services[Math.max(0, activeService)].title}
                 </h3>
                 <p className="text-lg font-body leading-relaxed text-foreground/80">
-                  {services[activeService].description}
+                  {services[Math.max(0, activeService)].description}
                 </p>
               </div>
 
@@ -163,9 +216,9 @@ export default function Business() {
                 <h4 className="text-sm font-heading font-semibold uppercase tracking-wider text-foreground/60 mb-4">
                   Key Features
                 </h4>
-                {services[activeService].features.map((feature, index) => (
+                {services[Math.max(0, activeService)].features.map((feature, index) => (
                   <div
-                    key={`${services[activeService].id}-${feature}`}
+                    key={`${services[Math.max(0, activeService)].id}-${feature}`}
                     className="flex items-center gap-3 p-3 rounded-lg bg-background/50 transform transition-all duration-300 hover:translate-x-2"
                     style={{
                       animationDelay: `${index * 100}ms`,

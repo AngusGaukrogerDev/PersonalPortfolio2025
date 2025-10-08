@@ -5,6 +5,7 @@ import Technologies from "@/components/Technologies";
 import Business from "@/components/Business";
 import Contact from "@/components/Contact";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Technologies />
       <Business />
       <Contact />
+      <Footer />
     </>
   );
 }
