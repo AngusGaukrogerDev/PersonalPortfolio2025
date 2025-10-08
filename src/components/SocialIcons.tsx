@@ -2,7 +2,7 @@ import { Github, Linkedin } from "lucide-react";
 
 export default function SocialIcons() {
   return (
-    <div className="flex justify-center items-center gap-4 mt-6">
+    <div className="flex justify-start items-center gap-4">
       <a
         href="https://github.com/AngusGaukrogerDev"
         target="_blank"

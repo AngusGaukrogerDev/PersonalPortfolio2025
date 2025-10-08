@@ -1,4 +1,17 @@
+'use client';
+
+import { useState } from 'react';
+
 export default function Experience() {
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
+
+  const toggleCard = (id: string) => {
+    setExpandedCards(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+
   const experiences = [
     {
       id: "exp-software-engineer-true",
@@ -107,28 +120,62 @@ export default function Experience() {
                   {exp.period}
                 </p>
               </div>
-              <div className="text-lg font-body leading-relaxed mb-4 text-foreground/90">
-                {exp.description.includes('<br />') ? (
-                  <div>
-                    {exp.description.split('<br />').map((line, index) => (
-                      <div key={`${exp.id}-${index}`} className="mb-1">
-                        {line}
+              <div>
+                <div 
+                  className={`transition-all duration-300 ${
+                    expandedCards[exp.id] 
+                      ? 'block max-h-96 overflow-y-auto' 
+                      : 'md:block hidden'
+                  }`}
+                >
+                  <div className="text-lg font-body leading-relaxed text-foreground/90 mb-4">
+                    {exp.description.includes('<br />') ? (
+                      <div>
+                        {exp.description.split('<br />').map((line, index) => (
+                          <div key={`${exp.id}-${index}`} className="mb-1">
+                            {line}
+                          </div>
+                        ))}
                       </div>
+                    ) : (
+                      <p>{exp.description}</p>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <span 
+                        key={`${exp.id}-${tech}`}
+                        className="px-3 py-1 bg-mauve/20 text-foreground rounded-full text-sm font-heading font-medium"
+                      >
+                        {tech}
+                      </span>
                     ))}
                   </div>
-                ) : (
-                  <p>{exp.description}</p>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {exp.technologies.map((tech) => (
-                  <span 
-                    key={`${exp.id}-${tech}`}
-                    className="px-3 py-1 bg-mauve/20 text-foreground rounded-full text-sm font-heading font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleCard(exp.id)}
+                  className="md:hidden mt-2 text-sm font-heading font-medium text-foreground hover:text-foreground/80 transition-colors flex items-center gap-1"
+                  aria-label={expandedCards[exp.id] ? "Show less" : "Show details"}
+                >
+                  {expandedCards[exp.id] ? (
+                    <>
+                      Show less
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <title>Collapse icon</title>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </>
+                  ) : (
+                    <>
+                      Show details
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <title>Expand icon</title>
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           ))}

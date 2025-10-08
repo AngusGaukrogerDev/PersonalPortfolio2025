@@ -8,7 +8,7 @@ export default function About() {
       <div className="text-start px-8 sm:px-12 lg:px-28 max-w-6xl">
         <div className="flex flex-col gap-8">
           <h2 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight">
-            Hello? Who is this?
+            Who goes there?
           </h2>
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
             {/* <div className="flex-shrink-0 w-full lg:w-auto">
@@ -32,7 +32,7 @@ export default function About() {
               </p>
               
               {/* CV Download Button and Social Media Icons */}
-              <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+              <div className="mt-8 flex flex-row items-center gap-6">
                 <a
                   href="/assets/cv.pdf"
                   target="_blank"
