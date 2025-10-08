@@ -29,9 +29,9 @@ export default function Contact() {
     {
       id: "email",
       label: "Email",
-      value: "hello@angusgaukroger.com",
-      link: "mailto:hello@angusgaukroger.com"
-    }
+      value: "angus@pitahayalabs.com",
+      link: "mailto:angus@pitahayalabs.com"
+    },
   ];
 
   return (

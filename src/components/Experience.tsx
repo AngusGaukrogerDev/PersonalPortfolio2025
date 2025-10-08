@@ -124,7 +124,7 @@ export default function Experience() {
                 <div 
                   className={`transition-all duration-300 ${
                     expandedCards[exp.id] 
-                      ? 'block max-h-96 overflow-y-auto' 
+                      ? 'block' 
                       : 'md:block hidden'
                   }`}
                 >

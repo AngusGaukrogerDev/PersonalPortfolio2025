@@ -1,80 +1,205 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+
 export default function Business() {
+  const [activeService, setActiveService] = useState(0);
+
   const services = [
     {
-      id: "web-dev",
-      title: "Web Development",
-      description: "Custom web applications built with modern frameworks and best practices. From simple landing pages to complex full-stack applications.",
+      id: "mvp-development",
+      title: "MVP Development",
+      description: "Transform your vision into a fully functional MVP. We build high-quality products using cutting-edge technologies, keeping you in the loop every step of the way.",
       features: [
-        "Responsive Design",
-        "Performance Optimization",
-        "SEO Friendly",
-        "Scalable Architecture"
-      ]
+        "Rapid Prototyping",
+        "Modern Tech Stack",
+        "Iterative Development",
+        "Market-Ready Solutions"
+      ],
+      number: "01"
     },
     {
-      id: "consulting",
-      title: "Technical Consulting",
-      description: "Expert guidance on technology decisions, architecture design, and best practices to help your projects succeed.",
+      id: "technical-cofounding",
+      title: "Technical Co-Founding",
+      description: "More than just developers - we're your technical co-founders. We work alongside you to bring your app idea to life and fill your gap in the market.",
       features: [
-        "Architecture Review",
-        "Code Quality Assessment",
-        "Technology Stack Selection",
-        "Team Mentoring"
-      ]
+        "Strategic Partnership",
+        "End-to-End Development",
+        "Technology Leadership",
+        "Product Strategy"
+      ],
+      number: "02"
     },
     {
-      id: "maintenance",
-      title: "Maintenance & Support",
-      description: "Ongoing support and maintenance for existing applications. Bug fixes, updates, and feature enhancements.",
+      id: "fullstack-development",
+      title: "Full-Stack Development",
+      description: "Complete software development services from frontend to backend. Integrated payment gateways, responsive design, and scalable architecture tailored to your needs.",
       features: [
-        "Bug Fixes",
-        "Security Updates",
-        "Feature Enhancements",
-        "Performance Monitoring"
-      ]
+        "Next.js & Modern Frameworks",
+        "Payment Integration",
+        "Database Design",
+        "Cloud Deployment"
+      ],
+      number: "03"
     }
   ];
 
   return (
-    <section id="business" className="min-h-screen w-full flex items-center justify-center bg-background py-16">
-      <div className="px-8 sm:px-12 lg:px-28 max-w-6xl w-full">
+    <section id="business" className="min-h-screen w-full flex items-center justify-center bg-background py-16 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-neon-blue/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-neon-purple/20 rounded-full blur-3xl animate-pulse delay-700" />
+      </div>
+
+      <div className="px-8 sm:px-12 lg:px-28 max-w-7xl w-full relative z-10">
+        {/* Header with Logo Space */}
         <div className="text-start mb-16">
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6">
-            Services
-          </h2>
-          <p className="text-xl font-body text-foreground/80 max-w-3xl ">
-            Offering professional software development services to help bring your ideas to life. 
-            Let's build something amazing together.
-          </p>
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div className="flex-1 flex flex-col gap-6">
+              <div>
+                <h2 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-6 text-foreground">
+                  Pitahaya Labs
+                </h2>
+                <p className="text-xl font-body text-foreground/80 max-w-3xl">
+                  My business Pitahaya Labs provides software development services for businesses with great ideas. Find out here, or visit our main site.
+                </p>
+              </div>
+
+              <a
+                href="https://www.pitahayalabs.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-neon-blue hover:bg-neon-blue/90 text-white font-heading font-semibold rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-neon-blue/50 group w-fit"
+              >
+                Visit Pitahaya Labs
+                <svg 
+                  className="w-5 h-5 transition-transform group-hover:translate-x-1" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            {/* Logo */}
+            <div className="flex-shrink-0 w-24 h-24 lg:w-32 lg:h-32 flex items-center justify-center">
+              <Image
+                src="/pitahaya-labs-logo.svg"
+                alt="Pitahaya Labs Icon"
+                width={128}
+                height={128}
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </div>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service) => (
-            <div 
-              key={service.id}
-              className="bg-card rounded-lg p-8 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-            >
-              <h3 className="text-2xl sm:text-3xl font-heading font-semibold mb-4 text-foreground">
-                {service.title}
-              </h3>
-              <p className="text-base font-body leading-relaxed mb-6 text-foreground/90">
-                {service.description}
-              </p>
-              <ul className="space-y-2">
-                {service.features.map((feature) => (
-                  <li 
-                    key={`${service.id}-${feature}`}
-                    className="flex items-center text-sm font-body text-foreground/80"
+        {/* Interactive Services Display */}
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Service Tabs */}
+          <div className="space-y-4">
+            {services.map((service, index) => (
+              <button
+                type="button"
+                key={service.id}
+                onClick={() => setActiveService(index)}
+                className={`w-full text-left p-6 rounded-xl transition-all duration-300 transform hover:scale-102 ${
+                  activeService === index
+                    ? 'bg-neon-blue/20 border-2 border-neon-blue shadow-lg'
+                    : 'bg-card/50 border-2 border-transparent hover:border-foreground/20'
+                }`}
+              >
+                <div className="flex items-start gap-4">
+                  <span className={`text-5xl font-heading font-bold transition-colors ${
+                    activeService === index ? 'text-neon-blue' : 'text-foreground/20'
+                  }`}>
+                    {service.number}
+                  </span>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-heading font-semibold mb-2 text-foreground">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm font-body text-foreground/70 line-clamp-2">
+                      {service.description}
+                    </p>
+                  </div>
+                  <svg 
+                    className={`w-6 h-6 flex-shrink-0 transition-transform ${
+                      activeService === index ? 'rotate-90 text-neon-blue' : 'text-foreground/40'
+                    }`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
-                    <span className="w-1.5 h-1.5 bg-neon-blue rounded-full mr-3" />
-                    {feature}
-                  </li>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          {/* Active Service Details */}
+          <div className="lg:sticky lg:top-24">
+            <div className="bg-card rounded-2xl p-8 shadow-2xl border border-foreground/10 backdrop-blur-sm">
+              <div className="mb-6">
+                <span className="inline-block px-4 py-2 bg-neon-blue/10 text-neon-blue rounded-full text-sm font-heading font-semibold mb-4">
+                  {services[activeService].number}
+                </span>
+                <h3 className="text-3xl sm:text-4xl font-heading font-bold mb-4 text-foreground">
+                  {services[activeService].title}
+                </h3>
+                <p className="text-lg font-body leading-relaxed text-foreground/80">
+                  {services[activeService].description}
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="text-sm font-heading font-semibold uppercase tracking-wider text-foreground/60 mb-4">
+                  Key Features
+                </h4>
+                {services[activeService].features.map((feature, index) => (
+                  <div
+                    key={`${services[activeService].id}-${feature}`}
+                    className="flex items-center gap-3 p-3 rounded-lg bg-background/50 transform transition-all duration-300 hover:translate-x-2"
+                    style={{
+                      animationDelay: `${index * 100}ms`,
+                      animation: 'slideIn 0.5s ease-out forwards'
+                    }}
+                  >
+                    <div className="w-8 h-8 rounded-full bg-neon-blue flex items-center justify-center flex-shrink-0">
+                      <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <span className="text-base font-body text-foreground">
+                      {feature}
+                    </span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
-          ))}
+          </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes slideIn {
+          from {
+            opacity: 0;
+            transform: translateX(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
     </section>
   );
 }

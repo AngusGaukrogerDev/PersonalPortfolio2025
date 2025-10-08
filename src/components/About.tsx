@@ -1,49 +1,58 @@
-// import Image from "next/image";
-import SocialIcons from "./SocialIcons";
+import Image from "next/image";
 import { FileText } from "lucide-react";
+import SocialIcons from "./SocialIcons";
 
 export default function About() {
   return (
-    <section id="about" className="min-h-screen w-full flex items-center justify-center bg-background">
-      <div className="text-start px-8 sm:px-12 lg:px-28 max-w-6xl">
-        <div className="flex flex-col gap-8">
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight">
+    <section id="about" className="min-h-screen w-full flex items-center justify-center bg-background py-12 lg:py-16">
+      <div className="px-6 sm:px-12 lg:px-28 max-w-6xl w-full">
+        <div className="flex flex-col gap-6 lg:gap-12">
+          <h2 className="text-4xl sm:text-6xl lg:text-7xl font-heading font-bold tracking-tight">
             Who goes there?
           </h2>
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
-            {/* <div className="flex-shrink-0 w-full lg:w-auto">
+          
+          <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 lg:gap-0 items-center lg:items-start relative">
+            {/* Profile Image */}
+            <div className="w-full max-w-xs sm:max-w-sm lg:max-w-none lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:pt-12 relative z-0 group">
               <Image
                 src="/AboutMe.jpg"
-                alt="About Me"
-                width={800}
-                height={800}
-                className="rounded-lg shadow-lg object-cover w-full max-w-lg mx-auto lg:mx-0"
+                alt="Angus Gaukroger - Software Developer"
+                width={450}
+                height={450}
+                className="rounded-2xl shadow-2xl object-cover w-full transition-all duration-500 group-hover:scale-105 group-hover:shadow-neon-blue/20 group-hover:shadow-3xl"
+                priority
               />
-            </div> */}
-            <div className="text-lg sm:text-xl lg:text-2xl font-body leading-relaxed space-y-6 flex-1">
-              <p>
-                  I'm an experienced Software Developer with expertise in the design, testing and maintenance of secure software systems. 
-              </p>
-              <p>
-                  As a developer, I'm comfortable using a variety of technologies and working in teams to provide quality feature integration and value across the stack. 
-              </p>
-              <p>
-                  Being a developer is about solving problems, this means I won't shy away from using the right tool for the job. Whether this be a new technology or development process, if it's the best way to solve the problem, I'll use it.
-              </p>
-              
-              {/* CV Download Button and Social Media Icons */}
-              <div className="mt-8 flex flex-row items-center gap-6">
-                <a
-                  href="/assets/cv.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-neon-blue text-background rounded-lg hover:bg-primary/90 transition-colors duration-200 font-medium"
-                >
-                  <FileText className="w-5 h-5" />
-                  My CV
-                </a>
-                
-                <SocialIcons />
+            </div>
+
+            {/* About Text - Overlapping Card */}
+            <div className="w-full lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:pl-8 lg:pt-24 relative z-10">
+              <div className="lg:bg-card/98 lg:backdrop-blur-md rounded-2xl lg:p-10 space-y-4 lg:space-y-6 lg:shadow-2xl lg:border lg:border-foreground/10 transition-all duration-500 hover:shadow-3xl hover:border-foreground/20 hover:-translate-y-1">
+                <div className="text-base sm:text-lg lg:text-xl font-body leading-relaxed space-y-3 lg:space-y-4 text-foreground/90">
+                  <p>
+                    I'm an experienced Software Developer with expertise in the design, testing and maintenance of secure software systems.
+                  </p>
+                  <p className="hidden sm:block">
+                    As a developer, I'm comfortable using a variety of technologies and working in teams to provide quality feature integration and value across the stack.
+                  </p>
+                  <p>
+                    Being a developer is about solving problems, this means I won't shy away from using the right tool for the job. Whether this be a new technology or development process, if it's the best way to solve the problem, I'll use it.
+                  </p>
+                </div>
+
+                {/* CV Download Button and Social Media Icons */}
+                <div className="pt-3 lg:pt-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+                  <a
+                    href="/assets/cv.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-neon-blue text-white rounded-lg hover:bg-neon-blue/90 transition-all duration-200 font-heading font-semibold hover:scale-105 hover:shadow-lg hover:shadow-neon-blue/50"
+                  >
+                    My CV
+                    <FileText className="w-5 h-5" />
+                  </a>
+                  
+                  <SocialIcons />
+                </div>
               </div>
             </div>
           </div>
