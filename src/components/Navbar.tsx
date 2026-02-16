@@ -12,7 +12,6 @@ export default function Navbar() {
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
     { id: "technologies", label: "Technologies" },
-    { id: "business", label: "Services" },
     { id: "contact", label: "Contact" }
   ];
 

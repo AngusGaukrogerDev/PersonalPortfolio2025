@@ -25,7 +25,7 @@ export default function Experience() {
       id: "exp-founder-pitahaya",
       title: "Founder/Software Developer",
       company: "Pitahaya Labs Ltd",
-      period: "03/2024 - Present",
+      period: "03/2024 - 02/2026",
       description: "• Founded a Software Development company to offer Business to Business Software Contracting Services.<br />• Worked with clients from the UK, Canada and the United States to assist with Full-Stack Development.<br />• Learned new skills related to Sales and Marketing while building a business from the ground up.",
       technologies: ["Next.js", "React.js", "Nuxt.js", "Vue.js", "Node.js", "Tailwind CSS", "Wordpress", ".NET"]
     },
