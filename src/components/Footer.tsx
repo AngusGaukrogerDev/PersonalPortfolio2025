@@ -8,16 +8,7 @@ export default function Footer() {
           <p>
             © {currentYear} Angus Gaukroger. All rights reserved.
           </p>
-          <p>
-            Like what you see? Check out <a 
-              href="https://www.pitahayalabs.com/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-neon-blue hover:text-neon-blue/80 transition-colors font-semibold"
-            >
-              Pitahaya Labs
-            </a>
-          </p>
+        
         </div>
       </div>
     </footer>
