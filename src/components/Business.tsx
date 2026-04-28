@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
+import { useState } from "react";
 
 export default function Business() {
   const [activeService, setActiveService] = useState(0);
@@ -10,43 +10,49 @@ export default function Business() {
     {
       id: "mvp-development",
       title: "MVP Development",
-      description: "Transform your vision into a fully functional MVP. We build high-quality products using cutting-edge technologies, keeping you in the loop every step of the way.",
+      description:
+        "Transform your vision into a fully functional MVP. We build high-quality products using cutting-edge technologies, keeping you in the loop every step of the way.",
       features: [
         "Rapid Prototyping",
         "Modern Tech Stack",
         "Iterative Development",
-        "Market-Ready Solutions"
+        "Market-Ready Solutions",
       ],
-      number: "01"
+      number: "01",
     },
     {
       id: "technical-cofounding",
       title: "Technical Co-Founding",
-      description: "More than just developers - we're your technical co-founders. We work alongside you to bring your app idea to life and fill your gap in the market.",
+      description:
+        "More than just Engineers - we're your technical co-founders. We work alongside you to bring your app idea to life and fill your gap in the market.",
       features: [
         "Strategic Partnership",
         "End-to-End Development",
         "Technology Leadership",
-        "Product Strategy"
+        "Product Strategy",
       ],
-      number: "02"
+      number: "02",
     },
     {
       id: "fullstack-development",
       title: "Full-Stack Development",
-      description: "Complete software development services from frontend to backend. Integrated payment gateways, responsive design, and scalable architecture tailored to your needs.",
+      description:
+        "Complete software development services from frontend to backend. Integrated payment gateways, responsive design, and scalable architecture tailored to your needs.",
       features: [
         "Next.js & Modern Frameworks",
         "Payment Integration",
         "Database Design",
-        "Cloud Deployment"
+        "Cloud Deployment",
       ],
-      number: "03"
-    }
+      number: "03",
+    },
   ];
 
   return (
-    <section id="business" className="min-h-screen w-full flex items-center justify-center bg-background py-16 relative overflow-hidden">
+    <section
+      id="business"
+      className="min-h-screen w-full flex items-center justify-center bg-background py-16 relative overflow-hidden"
+    >
       {/* Animated background elements */}
       <div className="absolute inset-0 opacity-30">
         <div className="absolute top-20 left-10 w-72 h-72 bg-neon-blue/20 rounded-full blur-3xl animate-pulse" />
@@ -63,7 +69,9 @@ export default function Business() {
                   Pitahaya Labs
                 </h2>
                 <p className="text-base sm:text-lg lg:text-xl font-body text-foreground/80 max-w-3xl">
-                  My business Pitahaya Labs provides software development services for businesses with great ideas. Find out here, or visit our main site.
+                  My business Pitahaya Labs provides software development
+                  services for businesses with great ideas. Find out here, or
+                  visit our main site.
                 </p>
               </div>
 
@@ -74,14 +82,19 @@ export default function Business() {
                 className="inline-flex items-center gap-2 px-6 py-3 bg-neon-blue hover:bg-neon-blue/90 text-white font-heading font-semibold rounded-lg transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-neon-blue/50 group w-fit"
               >
                 Visit Pitahaya Labs
-                <svg 
-                  className="w-5 h-5 transition-transform group-hover:translate-x-1" 
-                  fill="none" 
-                  stroke="currentColor" 
+                <svg
+                  className="w-5 h-5 transition-transform group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
                 </svg>
               </a>
             </div>
@@ -98,14 +111,19 @@ export default function Business() {
             </div>
           </div>
         </div>
-        
+
         {/* Mobile: Compact Accordion */}
         <div className="lg:hidden space-y-3">
           {services.map((service, index) => (
-            <div key={service.id} className="bg-card rounded-lg border border-foreground/10">
+            <div
+              key={service.id}
+              className="bg-card rounded-lg border border-foreground/10"
+            >
               <button
                 type="button"
-                onClick={() => setActiveService(activeService === index ? -1 : index)}
+                onClick={() =>
+                  setActiveService(activeService === index ? -1 : index)
+                }
                 className="w-full text-left p-4 flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
@@ -116,19 +134,24 @@ export default function Business() {
                     {service.title}
                   </h3>
                 </div>
-                <svg 
+                <svg
                   className={`w-5 h-5 flex-shrink-0 transition-transform text-foreground/60 ${
-                    activeService === index ? 'rotate-180' : ''
+                    activeService === index ? "rotate-180" : ""
                   }`}
-                  fill="none" 
-                  stroke="currentColor" 
+                  fill="none"
+                  stroke="currentColor"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
               </button>
-              
+
               {activeService === index && (
                 <div className="px-4 pb-4 space-y-3 border-t border-foreground/10 pt-4">
                   <p className="text-sm font-body text-foreground/80">
@@ -136,13 +159,29 @@ export default function Business() {
                   </p>
                   <div className="space-y-2">
                     {service.features.map((feature) => (
-                      <div key={`${service.id}-${feature}`} className="flex items-center gap-2 text-sm">
+                      <div
+                        key={`${service.id}-${feature}`}
+                        className="flex items-center gap-2 text-sm"
+                      >
                         <div className="w-4 h-4 rounded-full bg-neon-blue flex items-center justify-center flex-shrink-0">
-                          <svg className="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                          <svg
+                            className="w-2.5 h-2.5 text-white"
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={3}
+                              d="M5 13l4 4L19 7"
+                            />
                           </svg>
                         </div>
-                        <span className="text-foreground/90 font-body">{feature}</span>
+                        <span className="text-foreground/90 font-body">
+                          {feature}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -163,14 +202,18 @@ export default function Business() {
                 onClick={() => setActiveService(index)}
                 className={`w-full text-left p-6 rounded-xl transition-all duration-300 transform hover:scale-102 ${
                   activeService === index
-                    ? 'bg-neon-blue/20 border-2 border-neon-blue shadow-lg'
-                    : 'bg-card/50 border-2 border-transparent hover:border-foreground/20'
+                    ? "bg-neon-blue/20 border-2 border-neon-blue shadow-lg"
+                    : "bg-card/50 border-2 border-transparent hover:border-foreground/20"
                 }`}
               >
                 <div className="flex items-start gap-4">
-                  <span className={`text-5xl font-heading font-bold transition-colors ${
-                    activeService === index ? 'text-neon-blue' : 'text-foreground/20'
-                  }`}>
+                  <span
+                    className={`text-5xl font-heading font-bold transition-colors ${
+                      activeService === index
+                        ? "text-neon-blue"
+                        : "text-foreground/20"
+                    }`}
+                  >
                     {service.number}
                   </span>
                   <div className="flex-1">
@@ -181,16 +224,23 @@ export default function Business() {
                       {service.description}
                     </p>
                   </div>
-                  <svg 
+                  <svg
                     className={`w-6 h-6 flex-shrink-0 transition-transform ${
-                      activeService === index ? 'rotate-90 text-neon-blue' : 'text-foreground/40'
+                      activeService === index
+                        ? "rotate-90 text-neon-blue"
+                        : "text-foreground/40"
                     }`}
-                    fill="none" 
-                    stroke="currentColor" 
+                    fill="none"
+                    stroke="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </div>
               </button>
@@ -216,25 +266,38 @@ export default function Business() {
                 <h4 className="text-sm font-heading font-semibold uppercase tracking-wider text-foreground/60 mb-4">
                   Key Features
                 </h4>
-                {services[Math.max(0, activeService)].features.map((feature, index) => (
-                  <div
-                    key={`${services[Math.max(0, activeService)].id}-${feature}`}
-                    className="flex items-center gap-3 p-3 rounded-lg bg-background/50 transform transition-all duration-300 hover:translate-x-2"
-                    style={{
-                      animationDelay: `${index * 100}ms`,
-                      animation: 'slideIn 0.5s ease-out forwards'
-                    }}
-                  >
-                    <div className="w-8 h-8 rounded-full bg-neon-blue flex items-center justify-center flex-shrink-0">
-                      <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                      </svg>
+                {services[Math.max(0, activeService)].features.map(
+                  (feature, index) => (
+                    <div
+                      key={`${services[Math.max(0, activeService)].id}-${feature}`}
+                      className="flex items-center gap-3 p-3 rounded-lg bg-background/50 transform transition-all duration-300 hover:translate-x-2"
+                      style={{
+                        animationDelay: `${index * 100}ms`,
+                        animation: "slideIn 0.5s ease-out forwards",
+                      }}
+                    >
+                      <div className="w-8 h-8 rounded-full bg-neon-blue flex items-center justify-center flex-shrink-0">
+                        <svg
+                          className="w-4 h-4 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <span className="text-base font-body text-foreground">
+                        {feature}
+                      </span>
                     </div>
-                    <span className="text-base font-body text-foreground">
-                      {feature}
-                    </span>
-                  </div>
-                ))}
+                  ),
+                )}
               </div>
             </div>
           </div>
@@ -256,4 +319,3 @@ export default function Business() {
     </section>
   );
 }
-

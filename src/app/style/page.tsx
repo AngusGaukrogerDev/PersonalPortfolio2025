@@ -8,7 +8,8 @@ export default function StylePage() {
             Style Guide
           </h1>
           <p className="text-lg sm:text-xl max-w-2xl mx-auto">
-            This is your portfolio template with custom colors and beautiful typography.
+            This is your portfolio template with custom colors and beautiful
+            typography.
           </p>
         </section>
 
@@ -41,15 +42,23 @@ export default function StylePage() {
           <div className="bg-card rounded-lg p-8 space-y-4">
             <div>
               <h1 className="text-4xl font-bold mb-2">Heading 1 - Raleway</h1>
-              <p className="text-base">Body text using Lora - elegant and readable serif font perfect for long-form content.</p>
+              <p className="text-base">
+                Body text using Lora - elegant and readable serif font perfect
+                for long-form content.
+              </p>
             </div>
             <div>
               <h2 className="text-3xl font-bold mb-2">Heading 2 - Raleway</h2>
-              <p className="text-base">The quick brown fox jumps over the lazy dog.</p>
+              <p className="text-base">
+                The quick brown fox jumps over the lazy dog.
+              </p>
             </div>
             <div>
               <h3 className="text-2xl font-bold mb-2">Heading 3 - Raleway</h3>
-              <p className="text-base">A professional sans-serif for headings paired with a classic serif for body text.</p>
+              <p className="text-base">
+                A professional sans-serif for headings paired with a classic
+                serif for body text.
+              </p>
             </div>
           </div>
         </section>
@@ -59,20 +68,32 @@ export default function StylePage() {
           <h2 className="text-3xl sm:text-4xl font-bold">Sample Cards</h2>
           <div className="grid sm:grid-cols-2 gap-6">
             <div className="bg-card rounded-lg p-6 space-y-3 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-bold text-highlight-2">Project One</h3>
+              <h3 className="text-xl font-bold text-highlight-2">
+                Project One
+              </h3>
               <p className="text-base">
-                This is a sample project card showcasing the design system. The card background uses the bone color.
+                This is a sample project card showcasing the design system. The
+                card background uses the bone color.
               </p>
-              <button className="bg-highlight-1 hover:bg-highlight-2 text-foreground hover:text-white px-6 py-2 rounded-full font-heading font-semibold transition-colors">
+              <button
+                type="button"
+                className="bg-highlight-1 hover:bg-highlight-2 text-foreground hover:text-white px-6 py-2 rounded-full font-heading font-semibold transition-colors"
+              >
                 Learn More
               </button>
             </div>
             <div className="bg-card rounded-lg p-6 space-y-3 hover:shadow-lg transition-shadow">
-              <h3 className="text-xl font-bold text-highlight-1">Project Two</h3>
+              <h3 className="text-xl font-bold text-highlight-1">
+                Project Two
+              </h3>
               <p className="text-base">
-                Another example demonstrating how the colors work together harmoniously in your portfolio design.
+                Another example demonstrating how the colors work together
+                harmoniously in your portfolio design.
               </p>
-              <button className="bg-highlight-2 hover:bg-highlight-1 text-white hover:text-foreground px-6 py-2 rounded-full font-heading font-semibold transition-colors">
+              <button
+                type="button"
+                className="bg-highlight-2 hover:bg-highlight-1 text-white hover:text-foreground px-6 py-2 rounded-full font-heading font-semibold transition-colors"
+              >
                 View Details
               </button>
             </div>
@@ -82,4 +103,3 @@ export default function StylePage() {
     </div>
   );
 }
-

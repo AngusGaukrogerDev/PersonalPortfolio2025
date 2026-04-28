@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Raleway, Lora } from "next/font/google";
+import { Lora, Raleway } from "next/font/google";
 import "./globals.css";
 
 const raleway = Raleway({
@@ -16,10 +16,11 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: "Angus Gaukroger - Software Developer",
-  description: "Experienced Software Developer specializing in .NET, React, and full-stack development. Currently at True Group, founder of Pitahaya Labs. Expert in C#, Blazor, Next.js, Vue.js, and cloud technologies. Available for software development projects.",
+  description:
+    "Experienced Software Engineer specializing in .NET (C#), React, and cloud-native development. Currently at Fenergo in Dublin. Experienced across AWS (Lambda, DynamoDB, API Gateway), modern frontend systems, and backend APIs.",
   keywords: [
     "Software Developer",
-    "Full-Stack Developer", 
+    "Full-Stack Developer",
     ".NET Developer",
     "C# Developer",
     "React Developer",
@@ -31,9 +32,13 @@ export const metadata: Metadata = {
     "Web Development",
     "API Development",
     "Microservices",
+    "AWS",
+    "Lambda",
+    "DynamoDB",
+    "API Gateway",
     "Azure",
     "Docker",
-    "CI/CD"
+    "CI/CD",
   ],
   authors: [{ name: "Angus Gaukroger" }],
   creator: "Angus Gaukroger",
@@ -42,19 +47,28 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.ico", sizes: "any" }
+      { url: "/favicon.ico", sizes: "any" },
     ],
     apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
     other: [
-      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" }
-    ]
+      {
+        url: "/android-chrome-192x192.png",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: "/android-chrome-512x512.png",
+        sizes: "512x512",
+        type: "image/png",
+      },
+    ],
   },
   openGraph: {
     title: "Angus Gaukroger - Software Developer",
-    description: "Experienced Software Developer specializing in .NET, React, and full-stack development. Currently at True Group, founder of Pitahaya Labs.",
+    description:
+      "Experienced Software Engineer specializing in .NET (C#), React, and cloud-native development. Currently at Fenergo in Dublin.",
     url: "https://angusgaukroger.com",
     siteName: "Angus Gaukroger Portfolio",
     locale: "en_US",
@@ -63,7 +77,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Angus Gaukroger - Software Developer",
-    description: "Experienced Software Developer specializing in .NET, React, and full-stack development.",
+    description:
+      "Experienced Software Developer specializing in .NET, React, and full-stack development.",
   },
   robots: {
     index: true,
@@ -85,9 +100,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${raleway.variable} ${lora.variable} antialiased`}
-      >
+      <body className={`${raleway.variable} ${lora.variable} antialiased`}>
         {children}
       </body>
     </html>

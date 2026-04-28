@@ -1,11 +1,10 @@
-import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Technologies from "@/components/Technologies";
-import Business from "@/components/Business";
 import Contact from "@/components/Contact";
-import Navbar from "@/components/Navbar";
+import Experience from "@/components/Experience";
 import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+import Technologies from "@/components/Technologies";
 
 export default function Home() {
   return (

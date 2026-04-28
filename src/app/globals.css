@@ -5,9 +5,9 @@
   --alabaster: #f0eee6;
   --night: #141413;
   --bone: #e3daccff;
-  --mauve: #baa5ff;
-  --neon-blue: #5863f8;
-  
+  --mauve: #6d28d9;
+  --neon-blue: var(--mauve);
+
   --background: var(--alabaster);
   --foreground: var(--night);
   --card: var(--bone);
@@ -36,9 +36,9 @@
   --color-alabaster: #f0eee6;
   --color-night: #141413;
   --color-bone: #e3dacc;
-  --color-mauve: #baa5ff;
-  --color-neon-blue: #5863f8;
-  
+  --color-mauve: #6d28d9;
+  --color-neon-blue: var(--mauve);
+
   /* Fonts */
   --font-heading: var(--font-raleway);
   --font-body: var(--font-lora);
@@ -58,7 +58,12 @@ section {
   scroll-margin-top: 4rem;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-raleway), sans-serif;
 }
 
@@ -70,7 +75,7 @@ h1, h2, h3, h4, h5, h6 {
   50% {
     stroke-dashoffset: 5050;
   }
-  100%{
+  100% {
     stroke-dashoffset: 3750;
   }
 }
