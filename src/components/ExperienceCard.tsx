@@ -74,20 +74,13 @@ export default function ExperienceCard({
                   {experience.title}
                 </h3>
 
-                <div className="mt-2 text-sm sm:text-base font-body text-foreground/70">
-                  <p className="whitespace-nowrap">{experience.period}</p>
-                  {experience.location ? (
-                    <p className="break-words">{experience.location}</p>
-                  ) : null}
-                </div>
-
-                <div className="mt-3 flex flex-wrap items-center gap-2">
+                <div className="mt-2 flex flex-wrap justify-start gap-2">
                   {experience.companyUrl ? (
                     <a
                       href={experience.companyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="max-w-full inline-flex items-center gap-2 px-3 py-1 bg-foreground/5 font-heading font-semibold text-foreground rounded-full border border-foreground/10 hover:border-foreground/20 transition-colors"
+                      className="max-w-full inline-flex items-center gap-2 px-3 py-1 bg-foreground/5 font-heading font-semibold text-foreground rounded-full border border-foreground/10 hover:border-foreground/20 transition-colors leading-none"
                     >
                       <span className="truncate">{experience.company}</span>
                       <span className="text-foreground/60" aria-hidden="true">
@@ -95,12 +88,19 @@ export default function ExperienceCard({
                       </span>
                     </a>
                   ) : (
-                    <span className="max-w-full inline-block px-3 py-1 bg-foreground/5 font-heading font-semibold text-foreground rounded-full border border-foreground/10">
+                    <span className="max-w-full inline-block px-3 py-1 bg-foreground/5 font-heading font-semibold text-foreground rounded-full border border-foreground/10 leading-none">
                       <span className="block truncate">
                         {experience.company}
                       </span>
                     </span>
                   )}
+                </div>
+
+                <div className="mt-4 text-sm sm:text-base font-body text-foreground/70">
+                  <p className="whitespace-nowrap">{experience.period}</p>
+                  {experience.location ? (
+                    <p className="break-words">{experience.location}</p>
+                  ) : null}
                 </div>
               </div>
 
