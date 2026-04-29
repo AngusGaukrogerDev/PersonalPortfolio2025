@@ -15,11 +15,11 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Angus Gaukroger - Software Developer",
+  title: "Angus Gaukroger - Software Engineer",
   description:
     "Experienced Software Engineer specializing in .NET (C#), React, and cloud-native development. Currently at Fenergo in Dublin. Experienced across AWS (Lambda, DynamoDB, API Gateway), modern frontend systems, and backend APIs.",
   keywords: [
-    "Software Developer",
+    "Software Engineer",
     "Full-Stack Developer",
     ".NET Developer",
     "C# Developer",
